@@ -385,9 +385,9 @@ public class GrammarTest: MonoBehaviour
                         }
                         else {
                             // select between block chords, and a few arpeggios
-                            if(chordPatternValue >= 3) { chordWriter.WriteChordPattern_Block(patternBuilder, chord, ChordDuration, 3, 0); }
-                            else if (chordPatternValue >= 5) { chordWriter.WriteChordPattern_Arpeggio(patternBuilder, chord, new int[4] { 0, 2, 1, 2 }, ChordDuration, 3, 0); } //Alberti Bass (1, 5, 3, 5)
-                            else if (chordPatternValue >= 7) chordWriter.WriteChordPattern_Arpeggio(patternBuilder, chord, new int[4] { 0, 1, 2, 3 }, ChordDuration, 3, 0); // ascending triad octave (1, 3, 5, 8)
+                            if(chordPatternValue <= 3) { chordWriter.WriteChordPattern_Block(patternBuilder, chord, ChordDuration, 3, 0); }
+                            else if (chordPatternValue <= 5) { chordWriter.WriteChordPattern_Arpeggio(patternBuilder, chord, new int[4] { 0, 2, 1, 2 }, ChordDuration, 3, 0); } //Alberti Bass (1, 5, 3, 5)
+                            else if (chordPatternValue <= 7) chordWriter.WriteChordPattern_Arpeggio(patternBuilder, chord, new int[4] { 0, 1, 2, 3 }, ChordDuration, 3, 0); // ascending triad octave (1, 3, 5, 8)
                             else chordWriter.WriteChordPattern_Arpeggio(patternBuilder, chord, new int[4] { 0, 1, 2, 1 }, ChordDuration, 3, 0); //  (1, 3, 5, 3)
                         }
                     }
