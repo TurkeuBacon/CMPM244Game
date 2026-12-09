@@ -228,12 +228,29 @@ public class GrammarTest: MonoBehaviour
         private OutputDevice _outputDevice;
         private const string OUTPUT_DEVICE_NAME = "Microsoft GS Wavetable Synth";
 
+        private static bool warnedNoDevice;
+
         public void Play()
         {
             if (Pattern == null) return;
 
             _outputFile = Pattern.ToFile(TempoMap.Create(Tempo.FromBeatsPerMinute(TempoBPM)));
-            _outputDevice = OutputDevice.GetByName(OUTPUT_DEVICE_NAME);
+            try {
+                _outputDevice = OutputDevice.GetByName(OUTPUT_DEVICE_NAME);
+            } catch (DllNotFoundException e) {
+                if(!warnedNoDevice) {
+                    warnedNoDevice = true;
+                    Debug.LogWarning($"AudioPlayer_Basic: realtime MIDI playback is not supported on this platform, music is disabled ({e.Message}).");
+                }
+                return;
+            }
+            if (_outputDevice == null) {
+                if(!warnedNoDevice) {
+                    warnedNoDevice = true;
+                    Debug.LogWarning($"AudioPlayer_Basic: output device '{OUTPUT_DEVICE_NAME}' not found, music is disabled.");
+                }
+                return;
+            }
             _playback = _outputFile.GetPlayback(_outputDevice);
             _playback.Loop = Loop;
             _playback.MoveToTime(new MetricTimeSpan(0));

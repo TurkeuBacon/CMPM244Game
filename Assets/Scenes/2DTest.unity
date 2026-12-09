@@ -635,8 +635,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34f95eddb00d2b919ab536dd76209208, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatController
-  walkSpeed: 2
-  runSpeed: 4
+  walkSpeed: 4
+  runSpeed: 8
 --- !u!58 &475529253
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -108158,7 +108158,7 @@ MonoBehaviour:
   seed: 0
   cat: {fileID: 475529246}
   npcPrefab: {fileID: 5514071659665214049, guid: 2bb13032434afc36a89b4e127b47f0ae, type: 3}
-  npcCount: 10
+  npcCount: 25
   dialogueFiles:
   - CatsOrDogs
   - WantsToy
@@ -108250,7 +108250,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: cat toy x1
+  m_Text: 
 --- !u!222 &1916826007
 CanvasRenderer:
   m_ObjectHideFlags: 0
