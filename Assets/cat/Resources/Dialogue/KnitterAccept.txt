@@ -1,0 +1,6 @@
+NAME:KnitterAccept
+MUSIC > 0.4, 0.3
+
+A yarn ball. Thank you, truly. Take a fish for the road, I caught too many this morning.
+
+GIVE > "Fish"

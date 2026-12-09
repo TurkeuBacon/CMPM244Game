@@ -1,0 +1,8 @@
+NAME:CatToyAccept
+MUSIC > 0.7, 0.6
+
+Oh thank you!! Whiskers will be so happy. He hasn't stopped talking about it.
+
+Here, have one of his spare treats.
+
+GIVE > "Treat"

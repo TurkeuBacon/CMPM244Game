@@ -1,0 +1,9 @@
+NAME:CatsOrDogs
+MUSIC > 0.2, 0.45
+
+Hey How are you doing stranger? Ive got an important question for you. Do you like cats or dogs more?
+
+OPTION
+Cats or dogs?
+Cats > CatsOrDogs_Cats
+Dogs > CatsOrDogs_Dogs

@@ -1,0 +1,8 @@
+NAME:KnitterCat
+MUSIC > 0.1, 0.35
+
+I'm knitting a scarf for Mr. Whiskers, but I ran out of yarn.
+
+REQUEST > "yarn ball"
+KnitterDeny
+KnitterAccept

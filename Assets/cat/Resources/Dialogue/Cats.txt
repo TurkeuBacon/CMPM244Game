@@ -1,0 +1,7 @@
+NAME:CatsOrDogs_Cats
+MUSIC > 0.6, 0.55
+
+Me too! My name is Markus and I really love cats.
+Here's a treat.
+
+GIVE > "Cat Toy"

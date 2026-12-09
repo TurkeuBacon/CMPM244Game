@@ -1,0 +1,13 @@
+root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+
+# All opening braces on the same line as their declaration (K&R style).
+# Values: all | none | or a list of:
+#   accessors, anonymous_methods, anonymous_types, control_blocks, events,
+#   indexers, lambdas, local_functions, methods, object_collection, properties, types
+# e.g. keep braces for types on their own line, everything else same-line:
+#   csharp_new_line_before_open_brace = types
+csharp_new_line_before_open_brace = none

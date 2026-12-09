@@ -1,0 +1,6 @@
+NAME:HungryAccept
+MUSIC > 0.9, 0.9
+
+You are my favorite person in the whole world!!! Take this yarn ball, I was saving it for a special occasion.
+
+GIVE > "Yarn Ball"

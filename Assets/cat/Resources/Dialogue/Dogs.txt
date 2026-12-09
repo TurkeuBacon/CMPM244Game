@@ -1,0 +1,8 @@
+NAME:CatsOrDogs_Dogs
+MUSIC > -0.3, 0.5
+
+Dogs, huh? Bold answer. Mr. Whiskers will hear about this.
+
+Here, have a treat for your honesty.
+
+GIVE > "Treat"

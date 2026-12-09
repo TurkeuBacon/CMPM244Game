@@ -1,0 +1,8 @@
+NAME:HungryCat
+MUSIC > -0.4, 0.4
+
+I haven't eaten in hours. Do you have any treats on you?
+
+REQUEST > "treat"
+HungryDeny
+HungryAccept

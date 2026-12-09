@@ -47,6 +47,26 @@ public class GrammarTest: MonoBehaviour
 
     }
 
+    public void SetMood(float valence, float arousal)
+    {
+        _valence = Mathf.Clamp(valence, -1f, 1f);
+        _arousal = Mathf.Clamp(arousal, 0f, 1f);
+        if(_player != null) {
+            _player.Dispose();
+            _player = null;
+        }
+        Seed seed = new(); seed.SetSeed(_seedValue);
+        Piece piece = new() { Valence = _valence, Arousal = _arousal,
+        ChordDuration = MusicalTimeSpan.Whole, ScaleRoot = _scaleRoot,
+        Seed = seed, SectionIdentitySequence = _sectionIdentities };
+        _player = new AudioPlayer_Basic {
+            Pattern = piece.GeneratePiece(),
+            Loop = true,
+            TempoBPM = (int)(60 + 180 * _arousal)
+        };
+        _player.Play();
+    }
+
     private void OnApplicationQuit()
     {
         _player.Dispose();
