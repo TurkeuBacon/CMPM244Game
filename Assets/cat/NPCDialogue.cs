@@ -14,6 +14,9 @@ public class NPCDialogue : MonoBehaviour
 
     [SerializeField]
     private TextAsset textFile;
+    
+    [SerializeField]
+    private Color talkColor;
 
     private string startDialogueName;
 
@@ -35,7 +38,7 @@ public class NPCDialogue : MonoBehaviour
         }
         currPlayerTarget = this;
 
-        if(spriteRenderer != null) spriteRenderer.color = Color.red;
+        if(spriteRenderer != null) spriteRenderer.color = talkColor;
     }
     public void removeTarget() {
         if(spriteRenderer != null) spriteRenderer.color = Color.white;

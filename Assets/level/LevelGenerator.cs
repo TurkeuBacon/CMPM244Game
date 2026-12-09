@@ -38,6 +38,8 @@ public class LevelGenerator : MonoBehaviour {
     [SerializeField]
     private GameObject npcPrefab;
     [SerializeField]
+    private Sprite[] npcSprites;
+    [SerializeField]
     private int npcCount = 3;
     [SerializeField]
     private string[] dialogueFiles;
@@ -101,6 +103,7 @@ public class LevelGenerator : MonoBehaviour {
         }
         for(int i = 0; i < npcCount; i++) {
             GameObject npc = Instantiate(npcPrefab, RandomFloorPosition(), Quaternion.identity);
+            npc.GetComponent<SpriteRenderer>().sprite = npcSprites[Random.Range(0, npcSprites.Length)];
             NPCDialogue npcDialogue = npc.GetComponent<NPCDialogue>();
             if(npcDialogue == null) {
                 continue;

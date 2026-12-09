@@ -178,7 +178,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 16c7eca8a3714244284e51d3db890dac, type: 3}
-    m_FontSize: 54
+    m_FontSize: 50
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 5
@@ -335,55 +335,6 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!1 &259604487
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 259604489}
-  - component: {fileID: 259604488}
-  m_Layer: 0
-  m_Name: Music
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &259604488
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259604487}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 271a56f574254624284b922f7ae393e6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GrammarTest
-  _seedValue: -69
-  _valence: 1
-  _arousal: 0
-  _scaleRoot: 7
-  _sectionIdentities: 6100620061006300
---- !u!4 &259604489
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259604487}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 197.83766, y: 316.86893, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &367444561
 GameObject:
   m_ObjectHideFlags: 0
@@ -765,7 +716,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 16c7eca8a3714244284e51d3db890dac, type: 3}
-    m_FontSize: 54
+    m_FontSize: 50
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 5
@@ -38501,7 +38452,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 16c7eca8a3714244284e51d3db890dac, type: 3}
-    m_FontSize: 54
+    m_FontSize: 50
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 5
@@ -108158,6 +108109,15 @@ MonoBehaviour:
   seed: 0
   cat: {fileID: 475529246}
   npcPrefab: {fileID: 5514071659665214049, guid: 2bb13032434afc36a89b4e127b47f0ae, type: 3}
+  npcSprites:
+  - {fileID: 1135342053, guid: 2da3b0a2970ef0e46b58804bff23970c, type: 3}
+  - {fileID: 1925292065, guid: 2da3b0a2970ef0e46b58804bff23970c, type: 3}
+  - {fileID: -1129747166, guid: 2da3b0a2970ef0e46b58804bff23970c, type: 3}
+  - {fileID: -1576370035, guid: 2da3b0a2970ef0e46b58804bff23970c, type: 3}
+  - {fileID: -1867620608, guid: 2da3b0a2970ef0e46b58804bff23970c, type: 3}
+  - {fileID: 852052406, guid: 2da3b0a2970ef0e46b58804bff23970c, type: 3}
+  - {fileID: -1700152461, guid: 2da3b0a2970ef0e46b58804bff23970c, type: 3}
+  - {fileID: 540273196, guid: 2da3b0a2970ef0e46b58804bff23970c, type: 3}
   npcCount: 25
   dialogueFiles:
   - CatsOrDogs
@@ -108347,4 +108307,3 @@ SceneRoots:
   - {fileID: 1749418169}
   - {fileID: 1020249359}
   - {fileID: 2046376452}
-  - {fileID: 259604489}
