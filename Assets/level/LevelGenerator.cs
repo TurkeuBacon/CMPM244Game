@@ -5,7 +5,7 @@ using UnityEngine.Tilemaps;
 public class LevelGenerator : MonoBehaviour {
 
     [SerializeField]
-    private int width, height;
+    private int width, height, border;
     [SerializeField]
     [Range(0.001f, 100)]
     private float scale;
@@ -57,6 +57,15 @@ public class LevelGenerator : MonoBehaviour {
         int usedSeed = randomSeed ? Random.Range(int.MinValue, int.MaxValue) : seed;
         Random.InitState(usedSeed);
         float[,] noise = NoiseGenerator.generate(width, height, scale, octaves, persistance, lacunarity, new Vector2(offsetX, offsetY), usedSeed);
+        
+        for (int j = 0; j < height; j++) {
+            for (int i = 0; i < width; i++) {
+                if(i < border || j < border || i >= width - border || j >= height - border) {
+                    noise[i,j] = 1;
+                }
+            }
+        }
+
         floorCells.Clear();
         openCells.Clear();
         Vector3Int[] wallPositions = new Vector3Int[width * height];
@@ -65,7 +74,7 @@ public class LevelGenerator : MonoBehaviour {
         TileBase[] floorTiles = new TileBase[width * height];
         for (int j = 0; j < height; j++) {
             for (int i = 0; i < width; i++) {
-                if(noise[i, j] > wallThreshold || i == 0 || j == 0 || i == width - 1 || j == height - 1) {
+                if(noise[i, j] > wallThreshold) {
                     wallPositions[j * width + i] = new Vector3Int(i, j);
                     wallTiles[j * width + i] = wallTile;
                 } else {
@@ -126,6 +135,8 @@ public class LevelGenerator : MonoBehaviour {
     void OnValidate() {
         if(width < 1) width = 1;
         if(height < 1) height = 1;
+        if(border < 0) border = 1;
+        if(border > (int) width/2) border = (int) width/2;
         if(lacunarity < 1) lacunarity = 1f;
         if(octaves < 1) octaves = 1;
     }
