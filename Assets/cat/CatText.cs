@@ -1,3 +1,6 @@
+using Melanchall.DryWetMidi.Composing;
+using Melanchall.DryWetMidi.Interaction;
+using Melanchall.DryWetMidi.MusicTheory;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -21,13 +24,10 @@ public class CatText : MonoBehaviour {
     private int stepIndex;
     private Transform panel;
     private Color[] baseColors;
-    private GrammarTest music;
+    private GrammarTest.AudioPlayer_Basic audio_player;
 
     void Start() {
         if(inventory == null) inventory = GetComponent<CatInventory>();
-        if(inventory == null) Debug.LogWarning("CatText: no CatInventory found, GIVE lines will do nothing.");
-        music = FindFirstObjectByType<GrammarTest>();
-        if(music == null) Debug.LogWarning("CatText: no GrammarTest music generator in the scene, MUSIC lines will be ignored.");
         panel = textBoxes[0].transform.parent;
         baseColors = new Color[textBoxes.Length];
         for(int i = 0; i < textBoxes.Length; i++) {
@@ -115,8 +115,23 @@ public class CatText : MonoBehaviour {
     }
 
     private void ApplyMusic(TextBoxData step) {
-        if(step.hasMusic && music != null) {
-            music.SetMood(step.musicValence, step.musicArousal);
+        if(step.hasMusic) {
+            GrammarTest.Seed seed = new();
+            seed.SetSeed(42);
+
+            GrammarTest.Piece piece = new() {
+                Valence = step.musicValence,
+                Arousal = step.musicArousal,
+                ScaleRoot = NoteName.C,
+                ChordDuration = MusicalTimeSpan.Whole,
+                Seed = seed,
+                SectionIdentitySequence = new char[] { 'A', 'B', 'A', 'B' }
+            };
+
+            Pattern pattern = piece.GeneratePiece();
+            audio_player?.Dispose();
+            audio_player = new GrammarTest.AudioPlayer_Basic { Pattern = pattern, Loop = true, TempoBPM = (int)(60 + 180 * step.musicArousal) };
+            audio_player.Play();
         }
     }
 
@@ -159,4 +174,6 @@ public class CatText : MonoBehaviour {
         panel.gameObject.SetActive(false);
         steps = null;
     }
+    
+    void OnApplicationQuit() { audio_player?.Dispose(); }
 }
